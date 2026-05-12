@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Should You Say Yes? An Internship Decision Scorecard</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf7f2;
+  --warm-white: #fffefb;
+  --ink: #1e1a16;
+  --ink-mid: #4a3f35;
+  --ink-light: #8a7a6e;
+  --terracotta: #c4654a;
+  --terracotta-light: #e8a089;
+  --terracotta-pale: #f9ede8;
+  --sage: #6b8f71;
+  --sage-pale: #e8f0e9;
+  --amber: #c9962e;
+  --amber-pale: #fdf3dc;
+  --blush: #e8d5cc;
+  --rule: #e2d9d0;
+  --shadow-soft: 0 2px 16px rgba(30,26,22,0.07);
+  --shadow-card: 0 4px 28px rgba(30,26,22,0.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 0 1rem 5rem;
+}
+
+.page { max-width: 660px; margin: 0 auto; }
+
+/* ── MASTHEAD ── */
+.masthead {
+  padding: 3.5rem 0 0;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: rise 0.7s ease both;
+}
+.issue-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  border: 1.5px solid var(--terracotta-light);
+  padding: 0.25rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.2rem;
+}
+.masthead h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+.masthead h1 em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+.masthead .deck {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  font-weight: 300;
+  max-width: 420px;
+  margin: 0 auto 1.6rem;
+  line-height: 1.6;
+}
+.masthead hr {
+  border: none;
+  border-top: 2px solid var(--ink);
+  margin: 0 auto 0.4rem;
+  width: 100%;
+}
+.masthead .byline {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  font-weight: 500;
+}
+
+/* ── LEGEND / INTRO ── */
+.intro-strip {
+  background: var(--warm-white);
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+  animation: rise 0.6s 0.1s ease both;
+}
+.intro-strip p {
+  font-size: 0.88rem;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  margin-bottom: 0.9rem;
+}
+.legend {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.legend-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--cream);
+  border-radius: 100px;
+  padding: 0.3rem 0.8rem;
+  color: var(--ink-mid);
+}
+
+/* ── SCORE TICKER ── */
+.score-ticker {
+  position: sticky;
+  top: 0.8rem;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 14px;
+  padding: 0.85rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(30,26,22,0.22);
+  animation: rise 0.6s 0.05s ease both;
+}
+.ticker-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; margin-bottom: 0.15rem; }
+.ticker-score { font-family: 'Lora', serif; font-size: 2rem; line-height: 1; }
+.ticker-score span { font-size: 0.95rem; opacity: 0.45; }
+.ticker-bar-wrap { flex: 1; }
+.ticker-track {
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+.ticker-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--terracotta-light), var(--terracotta));
+  transition: width 0.5s cubic-bezier(.34,1.4,.64,1);
+  width: 0%;
+}
+.ticker-status { font-size: 0.78rem; opacity: 0.55; }
+
+/* ── QUESTION CARDS ── */
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  font-weight: 600;
+  margin: 2rem 0 0.6rem;
+  padding-left: 0.2rem;
+}
+.q-card {
+  background: var(--warm-white);
+  border: 1.5px solid var(--rule);
+  border-radius: 20px;
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.25s ease;
+  animation: rise 0.5s ease both;
+}
+.q-card:hover { box-shadow: var(--shadow-card); }
+
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+.q-icon { font-size: 1.5rem; flex-shrink: 0; }
+.q-category {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.2rem;
+}
+.q-text {
+  font-family: 'Lora', serif;
+  font-size: 1.02rem;
+  color: var(--ink);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--cream);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-size: 0.87rem;
+  color: var(--ink-mid);
+  line-height: 1.5;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+}
+.opt:hover { border-color: var(--blush); background: var(--terracotta-pale); }
+
+.opt.sel-green { background: var(--sage-pale); border-color: var(--sage); color: #2d5c33; }
+.opt.sel-yellow { background: var(--amber-pale); border-color: var(--amber); color: #7a5d1a; }
+.opt.sel-red { background: var(--terracotta-pale); border-color: var(--terracotta); color: #8c3520; }
+
+.opt-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blush);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  transition: all 0.18s;
+}
+.opt.sel-green .opt-dot { background: var(--sage); border-color: var(--sage); color: white; }
+.opt.sel-yellow .opt-dot { background: var(--amber); border-color: var(--amber); color: white; }
+.opt.sel-red .opt-dot { background: var(--terracotta); border-color: var(--terracotta); color: white; }
+
+.opt-pts {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 100px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+.pts-green { background: var(--sage-pale); color: var(--sage); }
+.pts-yellow { background: var(--amber-pale); color: var(--amber); }
+.pts-red { background: var(--terracotta-pale); color: var(--terracotta); }
+
+/* FLAGS */
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+.flag {
+  font-size: 0.74rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+  color: var(--ink-light);
+  background: var(--cream);
+  border: 1px solid var(--rule);
+}
+.flag.g { background: var(--sage-pale); color: #2d5c33; border-color: transparent; }
+.flag.r { background: var(--terracotta-pale); color: #8c3520; border-color: transparent; }
+
+/* ── SUBMIT ── */
+.submit-area {
+  text-align: center;
+  margin-top: 2.5rem;
+  animation: rise 0.5s 0.4s ease both;
+}
+.btn-submit {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 0.9rem 2.4rem;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-card);
+}
+.btn-submit:hover { background: var(--terracotta); transform: translateY(-1px); }
+.submit-hint { font-size: 0.78rem; color: var(--ink-light); margin-top: 0.7rem; }
+
+/* ── RESULT ── */
+.result {
+  display: none;
+  border-radius: 24px;
+  padding: 2.2rem 2rem;
+  margin-top: 2.5rem;
+  text-align: center;
+  animation: pop 0.5s cubic-bezier(.34,1.5,.64,1) both;
+}
+.result.show { display: block; }
+.result.green { background: var(--sage-pale); border: 2px solid var(--sage); }
+.result.yellow { background: var(--amber-pale); border: 2px solid var(--amber); }
+.result.red { background: var(--terracotta-pale); border: 2px solid var(--terracotta); }
+
+.res-emoji { font-size: 2.8rem; margin-bottom: 0.4rem; }
+.res-range { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.3rem; }
+.res-verdict {
+  font-family: 'Lora', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+.result.green .res-verdict { color: #2d5c33; }
+.result.yellow .res-verdict { color: #7a5d1a; }
+.result.red .res-verdict { color: #8c3520; }
+.res-desc { font-size: 0.9rem; line-height: 1.65; color: var(--ink-mid); max-width: 420px; margin: 0 auto 1.3rem; }
+
+.reality-box {
+  background: rgba(255,255,255,0.6);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  font-size: 0.83rem;
+  font-style: italic;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.btn-row { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 0.7rem 1.4rem;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+}
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-dark:hover { background: var(--terracotta); }
+.btn-outline { background: transparent; border: 1.5px solid var(--ink-light); color: var(--ink-mid); }
+.btn-outline:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ── FOOTER ── */
+.footer { text-align: center; margin-top: 4rem; padding-bottom: 2rem; }
+.footer hr { border: none; border-top: 1px solid var(--rule); margin-bottom: 1rem; }
+.footer p { font-size: 0.75rem; color: var(--ink-light); line-height: 1.6; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--ink); color: var(--cream);
+  padding: 0.65rem 1.3rem; border-radius: 100px;
+  font-size: 0.85rem; z-index: 999;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ANIMATIONS */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.q-card:nth-child(1){animation-delay:0.05s}
+.q-card:nth-child(2){animation-delay:0.1s}
+.q-card:nth-child(3){animation-delay:0.15s}
+.q-card:nth-child(4){animation-delay:0.2s}
+.q-card:nth-child(5){animation-delay:0.25s}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="issue-tag">Decision Scorecard</div>
+    <h1>Should You<br>Say <em>Yes?</em></h1>
+    <p class="deck">An honest internship decision guide for students navigating the hidden curriculum — no career-center fluff, just real talk.</p>
+    <hr>
+    <div class="byline">5 questions &nbsp;·&nbsp; 2 min &nbsp;·&nbsp; Auto-scored</div>
+  </div>
+
+  <!-- SCORE TICKER -->
+  <div class="score-ticker">
+    <div>
+      <div class="ticker-label">Score</div>
+      <div class="ticker-score" id="scoreDisplay">0 <span>/ 10</span></div>
+    </div>
+    <div class="ticker-bar-wrap">
+      <div class="ticker-track"><div class="ticker-fill" id="tickerFill"></div></div>
+      <div class="ticker-status" id="tickerStatus">Answer all 5 questions to see your result</div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-strip">
+    <p>Be honest — this isn't for your resume, it's for you. Pick the option that actually matches your situation, not the one that sounds impressive.</p>
+    <div class="legend">
+      <div class="legend-pill">🟢 +2 &nbsp; Strong Yes</div>
+      <div class="legend-pill">🟡 +1 &nbsp; Maybe / Tradeoff</div>
+      <div class="legend-pill">🔴 +0 &nbsp; Red Flag</div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="qContainer"></div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="btn-submit" onclick="calcResult()">See My Result →</button>
+    <div class="submit-hint" id="submitHint">Answer all 5 questions first</div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result" id="resultCard">
+    <div class="res-emoji" id="resEmoji"></div>
+    <div class="res-range" id="resRange"></div>
+    <div class="res-verdict" id="resVerdict"></div>
+    <div class="res-desc" id="resDesc"></div>
+    <div class="reality-box">
+      💭 Not every season of college should be about career-building. Sometimes the priority is your GPA, your mental health, your finances, your community — and that's not falling behind. That's taking care of yourself.
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-dark" onclick="shareQuiz()">📤 Share This Quiz</button>
+      <button class="btn btn-outline" onclick="resetQuiz()">↺ Retake</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <hr>
+    <p>Built for first-gen, low-income, and "figuring it out" students.<br>Your situation is valid. Your decision is valid.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">🔗 Link copied!</div>
+
+<script>
+const questions = [
+  {
+    icon: "📚",
+    category: "GPA & Academics",
+    text: "Will this realistically fit alongside your coursework?",
+    options: [
+      { pts: 2, cls: ["sel-green","pts-green"], dot: "✓", label: "+2", text: "Honestly yes — the hours are manageable and it might even complement what I'm studying." },
+      { pts: 1, cls: ["sel-yellow","pts-yellow"], dot: "~", label: "+1", text: "It'll be busier, but I think I can set boundaries and make it work." },
+      { pts: 0, cls: ["sel-red","pts-red"], dot: "✗", label: "+0", text: "It would probably hurt my GPA, attendance, or studying — and I'd be stretched thin constantly." }
+    ],
+    flags: [
+      { type: "g", text: "✔ Flexible schedule" },
+      { type: "g", text: "✔ Relevant to coursework" },
+      { type: "r", text: "✘ Missing class" },
+      { type: "r", text: "✘ Sacrificing grades" }
+    ]
+  },
+  {
+    icon: "💸",
+    category: "Financial Stability",
+    text: "Can you actually afford to take this?",
+    options: [
+      { pts: 2, cls: ["sel-green","pts-green"], dot: "✓", label: "+2", text: "Yes — it's paid, or I have a stipend/grant, or my expenses are covered and this doesn't hurt my income." },
+      { pts: 1, cls: ["sel-yellow","pts-yellow"], dot: "~", label: "+1", text: "It'll be tight, but I have a plan — maybe a grant I haven't applied for yet, or family support." },
+      { pts: 0, cls: ["sel-red","pts-red"], dot: "✗", label: "+0", text: "I'd have to reduce paid work, go into debt, or skip necessities to make this happen." }
+    ],
+    flags: [
+      { type: "g", text: "✔ Stipend or pay" },
+      { type: "g", text: "✔ Transportation covered" },
+      { type: "r", text: "✘ Unpaid + no grant" },
+      { type: "r", text: "✘ Sacrificing rent/groceries" }
+    ]
+  },
+  {
+    icon: "⚖️",
+    category: "Leadership & Existing Commitments",
+    text: "Does this fit the life you already have?",
+    options: [
+      { pts: 2, cls: ["sel-green","pts-green"], dot: "✓", label: "+2", text: "It complements my current roles and responsibilities — I'm not dropping anything I care about." },
+      { pts: 1, cls: ["sel-yellow","pts-yellow"], dot: "~", label: "+1", text: "I'll have to make some tradeoffs, but it feels manageable and the opportunity is worth it." },
+      { pts: 0, cls: ["sel-red","pts-red"], dot: "✗", label: "+0", text: "This would spread me too thin or force me to step back from things that actually matter to me." }
+    ],
+    flags: [
+      { type: "g", text: "✔ Fits your schedule" },
+      { type: "g", text: "✔ Aligns with long-term goals" },
+      { type: "r", text: "✘ Burnout risk" },
+      { type: "r", text: "✘ Overcommitment" }
+    ]
+  },
+  {
+    icon: "🎯",
+    category: "Career / Law School Goals",
+    text: "Will this meaningfully move you forward?",
+    options: [
+      { pts: 2, cls: ["sel-green","pts-green"], dot: "✓", label: "+2", text: "Yes — I'll gain real skills, mentorship, or experience that directly connects to where I'm headed." },
+      { pts: 1, cls: ["sel-yellow","pts-yellow"], dot: "~", label: "+1", text: "Somewhat related, but not a perfect fit — it might still be worth it for the exposure." },
+      { pts: 0, cls: ["sel-red","pts-red"], dot: "✗", label: "+0", text: "Mostly doing it for prestige or resume optics — the actual work and growth are unclear." }
+    ],
+    flags: [
+      { type: "g", text: "✔ Real skill-building" },
+      { type: "g", text: "✔ Mentorship access" },
+      { type: "r", text: "✘ Fancy title, vague work" },
+      { type: "r", text: "✘ Prestige for prestige's sake" }
+    ]
+  },
+  {
+    icon: "🌐",
+    category: "Networking & ROI",
+    text: "What's the actual return on your time?",
+    options: [
+      { pts: 2, cls: ["sel-green","pts-green"], dot: "✓", label: "+2", text: "Strong alumni outcomes, real mentors, tangible projects — I can point to concrete things I'll come out with." },
+      { pts: 1, cls: ["sel-yellow","pts-yellow"], dot: "~", label: "+1", text: "Some opportunities exist, but the outcomes are a bit unclear — could go either way." },
+      { pts: 0, cls: ["sel-red","pts-red"], dot: "✗", label: "+0", text: "'Exposure' and 'experience' seem to be the main selling points. Nothing concrete on the table." }
+    ],
+    flags: [
+      { type: "g", text: "✔ Strong alumni network" },
+      { type: "g", text: "✔ Real projects" },
+      { type: "r", text: "✘ Mostly admin work" },
+      { type: "r", text: "✘ Vague promises" }
+    ]
+  }
+];
+
+const results = [
+  {
+    range: "8–10 points",
+    verdict: "Strong Yes.",
+    emoji: "🟢",
+    cls: "green",
+    desc: "This opportunity lines up with where you are right now — financially, academically, and professionally. It sounds sustainable, not just impressive. Go for it, and keep the same energy when negotiating hours or expectations."
+  },
+  {
+    range: "4–7 points",
+    verdict: "Proceed Carefully.",
+    emoji: "🟡",
+    cls: "yellow",
+    desc: "There's real potential here, but also real tradeoffs. Before you say yes: Have you looked for funding or course credit? Can you negotiate the hours? Are you saying yes to this because you actually want it, or because you feel like you should?"
+  },
+  {
+    range: "0–3 points",
+    verdict: "Probably Not Right Now.",
+    emoji: "🔴",
+    cls: "red",
+    desc: "This one might not fit your current season — and that's not a failure, that's self-awareness. The right opportunity is one you can actually show up for. Keep your eyes open for funded versions, better timing, or alternatives that don't cost you what you can't afford to lose."
+  }
+];
+
+let answers = new Array(questions.length).fill(null);
+
+function buildQuiz() {
+  const container = document.getElementById('qContainer');
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.style.animationDelay = `${0.05 + qi * 0.07}s`;
+
+    const flagsHTML = q.flags.map(f => `<span class="flag ${f.type}">${f.text}</span>`).join('');
+    const optsHTML = q.options.map((o, oi) => `
+      <button class="opt" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">
+        <div class="opt-dot" id="dot-${qi}-${oi}">${o.dot}</div>
+        <span class="opt-pts ${o.cls[1]}" id="pts-${qi}-${oi}">${o.label}</span>
+        <span>${o.text}</span>
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-head">
+        <div class="q-icon">${q.icon}</div>
+        <div>
+          <div class="q-category">${q.category}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+      </div>
+      <div class="options">${optsHTML}</div>
+      <div class="flags">${flagsHTML}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOpt(qi, oi) {
+  answers[qi] = questions[qi].options[oi].pts;
+  questions[qi].options.forEach((o, i) => {
+    const btn = document.getElementById(`opt-${qi}-${i}`);
+    const dot = document.getElementById(`dot-${qi}-${i}`);
+    btn.className = 'opt';
+    dot.textContent = o.dot;
+  });
+  const btn = document.getElementById(`opt-${qi}-${oi}`);
+  const o = questions[qi].options[oi];
+  btn.classList.add(o.cls[0]);
+  updateTicker();
+}
+
+function updateTicker() {
+  const answered = answers.filter(a => a !== null).length;
+  const score = answers.reduce((s, v) => s + (v || 0), 0);
+  const maxScore = questions.length * 2;
+  const pct = (score / maxScore) * 100;
+
+  document.getElementById('scoreDisplay').innerHTML = `${score} <span>/ ${maxScore}</span>`;
+  document.getElementById('tickerFill').style.width = pct + '%';
+
+  if (answered < questions.length) {
+    document.getElementById('tickerStatus').textContent = `${answered} of ${questions.length} answered`;
+    document.getElementById('submitHint').textContent = `Answer ${questions.length - answered} more question${questions.length - answered !== 1 ? 's' : ''}`;
+  } else {
+    document.getElementById('tickerStatus').textContent = 'All done — see your result below ↓';
+    document.getElementById('submitHint').textContent = '';
+  }
+}
+
+function calcResult() {
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    document.getElementById('submitHint').textContent = `Still need ${unanswered} more answer${unanswered !== 1 ? 's' : ''} — scroll up 👆`;
+    return;
+  }
+  const score = answers.reduce((s, v) => s + v, 0);
+  let r;
+  if (score >= 8) r = results[0];
+  else if (score >= 4) r = results[1];
+  else r = results[2];
+
+  document.getElementById('resEmoji').textContent = r.emoji;
+  document.getElementById('resRange').textContent = `${score} points · ${r.range}`;
+  document.getElementById('resVerdict').textContent = r.verdict;
+  document.getElementById('resDesc').textContent = r.desc;
+
+  const card = document.getElementById('resultCard');
+  card.className = `result ${r.cls} show`;
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function shareQuiz() {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast());
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast();
+  }
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function resetQuiz() {
+  answers = new Array(questions.length).fill(null);
+  document.querySelectorAll('.opt').forEach(b => b.className = 'opt');
+  document.getElementById('resultCard').className = 'result';
+  document.getElementById('scoreDisplay').innerHTML = '0 <span>/ 10</span>';
+  document.getElementById('tickerFill').style.width = '0%';
+  document.getElementById('tickerStatus').textContent = 'Answer all 5 questions to see your result';
+  document.getElementById('submitHint').textContent = 'Answer all 5 questions first';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
